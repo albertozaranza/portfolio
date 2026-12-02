@@ -1,14 +1,19 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
-import { education, experience } from "../data/profile";
+import { getContent } from "../data/content";
+import { getLang, useTranslations } from "../i18n";
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang).experience;
+const { education, experience } = getContent(lang);
 
 const year = (s: string) => s.match(/\d{4}/)?.[0] ?? s;
 ---
 
 <section class="exp" id="experience" aria-labelledby="exp-title">
   <div class="container">
-    <SectionHeader index="04" eyebrow="Experiência" id="exp-title">
-      De mapas para políticas públicas <span class="serif">a produtos em escala.</span>
+    <SectionHeader index="04" eyebrow={t.eyebrow} id="exp-title">
+      {t.title} <span class="serif">{t.titleAccent}</span>
     </SectionHeader>
 
     <ol class="timeline">
@@ -19,7 +24,7 @@ const year = (s: string) => s.match(/\d{4}/)?.[0] ?? s;
               <span class="job__years">
                 {year(r.start)}
                 <span aria-hidden="true">—</span>
-                {r.current ? <span class="signal">Hoje</span> : year(r.end)}
+                {r.current ? <span class="signal">{t.now}</span> : year(r.end)}
               </span>
               <span class="label">
                 {r.start} – {r.end}
@@ -44,7 +49,7 @@ const year = (s: string) => s.match(/\d{4}/)?.[0] ?? s;
       <li class="job job--edu" data-reveal>
         <p class="job__when">
           <span class="job__years">{education.period.replace(" — ", "—")}</span>
-          <span class="label">Formação</span>
+          <span class="label">{t.education}</span>
         </p>
         <div class="job__who">
           <h3 class="job__company">{education.degree}</h3>

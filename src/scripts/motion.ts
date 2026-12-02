@@ -3,6 +3,9 @@
  * every section is fully readable without JavaScript.
  */
 
+/** Page language (`<html lang>`), used for number and time formatting. */
+const locale = () => document.documentElement.lang || "pt-BR";
+
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function onReveal(selector: string, cb: (el: HTMLElement) => void, rootMargin = "0px 0px -12% 0px") {
@@ -31,7 +34,7 @@ function initReveal() {
 
 /* Count-up numbers --------------------------------------------------------- */
 function format(n: number, decimals: number) {
-  return n.toLocaleString("pt-BR", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  return n.toLocaleString(locale(), { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 }
 
 function initCounters() {
@@ -72,9 +75,10 @@ function initClock() {
   const update = () => {
     els.forEach((el) => {
       const tz = el.dataset.clock || "UTC";
-      el.textContent = new Intl.DateTimeFormat("pt-BR", {
+      el.textContent = new Intl.DateTimeFormat(locale(), {
         hour: "2-digit",
         minute: "2-digit",
+        hourCycle: "h23",
         timeZone: tz,
       }).format(new Date());
     });
@@ -149,7 +153,8 @@ function initMenu() {
 
   const set = (open: boolean) => {
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    const label = open ? toggle.dataset.labelClose : toggle.dataset.labelOpen;
+    if (label) toggle.setAttribute("aria-label", label);
     root.classList.toggle("menu-open", open);
     panel.toggleAttribute("inert", !open);
     if (open) panel.querySelector<HTMLElement>("a")?.focus();
@@ -178,7 +183,8 @@ function initTheme() {
   const sync = () =>
     buttons.forEach((b) => {
       const next = current() === "dark" ? "light" : "dark";
-      b.setAttribute("aria-label", `Mudar para o tema ${next === "dark" ? "escuro" : "claro"}`);
+      const label = next === "dark" ? b.dataset.labelDark : b.dataset.labelLight;
+      if (label) b.setAttribute("aria-label", label);
       b.dataset.current = current();
     });
 
@@ -206,7 +212,7 @@ function initCopy() {
     btn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(btn.dataset.copy ?? "");
-        if (status) status.textContent = "Copiado";
+        if (status) status.textContent = btn.dataset.copiedLabel ?? "Copiado";
         btn.dataset.copied = "true";
       } catch {
         window.location.href = `mailto:${btn.dataset.copy}`;
@@ -278,6 +284,28 @@ function initParallax() {
   );
 }
 
+/* Language switcher ------------------------------------------------------- */
+function initLang() {
+  document.querySelectorAll<HTMLDetailsElement>("[data-lang]").forEach((menu) => {
+    const close = () => menu.removeAttribute("open");
+    // Keep the reader on the same section when switching language.
+    menu.querySelectorAll<HTMLAnchorElement>("[data-lang-link]").forEach((a) =>
+      a.addEventListener("click", () => {
+        if (location.hash) a.hash = location.hash;
+      }),
+    );
+    document.addEventListener("click", (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.open) {
+        close();
+        menu.querySelector("summary")?.focus();
+      }
+    });
+  });
+}
+
 export function initMotion() {
   initReveal();
   initCounters();
@@ -285,6 +313,7 @@ export function initMotion() {
   initHeader();
   initMenu();
   initTheme();
+  initLang();
   initCopy();
   initTabs();
   initParallax();

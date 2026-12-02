@@ -1,19 +1,21 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
-import { metrics } from "../data/profile";
+import { getContent } from "../data/content";
+import { getLang, languages, useTranslations } from "../i18n";
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang).impact;
+const { metrics } = getContent(lang);
 
 const fmt = (n: number, d = 0) =>
-  n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  n.toLocaleString(languages[lang].code, { minimumFractionDigits: d, maximumFractionDigits: d });
 ---
 
 <section class="impact" id="impact" aria-labelledby="impact-title">
   <div class="container">
-    <SectionHeader index="01" eyebrow="Impacto" id="impact-title">
-      Resultados primeiro. <span class="serif">Stack depois.</span>
-      <p slot="intro">
-        Cada número abaixo foi entregue, monitorado e medido em produção, das decisões de produto
-        à escala em que elas rodam.
-      </p>
+    <SectionHeader index="01" eyebrow={t.eyebrow} id="impact-title">
+      {t.title} <span class="serif">{t.titleAccent}</span>
+      <p slot="intro">{t.intro}</p>
     </SectionHeader>
 
     <ol class="impact__list">
@@ -25,7 +27,7 @@ const fmt = (n: number, d = 0) =>
               <span class="label">{m.source}</span>
             </div>
 
-            <p class="row__figure" aria-label={`${m.from !== undefined ? `de ${fmt(m.from, m.decimals)} para ` : ""}${m.prefix ?? ""}${fmt(m.to, m.decimals)}${m.suffix ?? ""} ${m.label}`}>
+            <p class="row__figure" aria-label={`${m.from !== undefined ? t.from(fmt(m.from, m.decimals)) : ""}${m.prefix ?? ""}${fmt(m.to, m.decimals)}${m.suffix ?? ""} ${m.label}`}>
               {m.from !== undefined && (
                 <span class="row__from" aria-hidden="true">
                   {fmt(m.from, m.decimals)}
@@ -57,19 +59,19 @@ const fmt = (n: number, d = 0) =>
                   <div class="viz__stars">
                     <span class="viz__stars-base">★★★★★</span>
                     <span class="viz__stars-fill">★★★★★</span>
-                    <span class="viz__marker" style="--at:86%">4,3</span>
+                    <span class="viz__marker" style="--at:86%">{fmt(4.3, 1)}</span>
                   </div>
                 )}
                 {m.id === "support" && (
                   <div class="viz__bars">
-                    <span class="viz__bar viz__bar--ghost"><em>antes</em></span>
-                    <span class="viz__bar viz__bar--support"><em>depois</em></span>
+                    <span class="viz__bar viz__bar--ghost"><em>{t.before}</em></span>
+                    <span class="viz__bar viz__bar--support"><em>{t.after}</em></span>
                   </div>
                 )}
                 {m.id === "images" && (
                   <div class="viz__bars">
-                    <span class="viz__bar viz__bar--ghost"><em>antes</em></span>
-                    <span class="viz__bar viz__bar--images"><em>depois</em></span>
+                    <span class="viz__bar viz__bar--ghost"><em>{t.before}</em></span>
+                    <span class="viz__bar viz__bar--images"><em>{t.after}</em></span>
                   </div>
                 )}
                 {m.id === "users" && (

@@ -12,10 +12,10 @@ export const identity = {
   name: "Alberto Zaranza",
   firstName: "Alberto",
   lastName: "Zaranza",
-  role: "Engenheiro Mobile Sênior",
+  role: "Engenheiro de Software Sênior",
   tagline: "Construindo experiências mobile escaláveis.",
   summary:
-    "Engenheiro mobile sênior com mais de 6 anos construindo produtos em React Native para saúde, fintech, mobilidade e agronegócio, hoje publicando para mais de 8 milhões de usuários. Atuo em todo o ciclo: arquitetura, integrações nativas, performance e o pipeline de releases que mantém um app saudável em produção.",
+    "Engenheiro de software sênior focado em mobile com React Native e em engenharia de software assistida por IA. Há mais de 6 anos construo apps iOS e Android para saúde, fintech, mobilidade e agronegócio, hoje publicando para mais de 8 milhões de usuários. Atuo em todo o ciclo: arquitetura, integrações nativas, qualidade e o pipeline de releases, com AI Agents automatizando as etapas repetitivas.",
   location: "Brasil",
   timezone: "America/Fortaleza",
   timezoneLabel: "UTC−3",
@@ -61,6 +61,15 @@ export const metrics: Metric[] = [
     source: "Yuni Digital · Unimed",
   },
   {
+    id: "tests",
+    from: 3,
+    to: 215,
+    label: "Suítes de testes automatizados",
+    detail:
+      "Estruturei a infraestrutura de testes do superapp da Unimed com Jest e React Native Testing Library, levando a base de 3 arquivos ativos para 215 suítes e mais de 1.700 testes.",
+    source: "Yuni Digital · Unimed",
+  },
+  {
     id: "rating",
     from: 4.3,
     to: 4.8,
@@ -96,7 +105,7 @@ export const metrics: Metric[] = [
 /* Selected work                                                               */
 /* -------------------------------------------------------------------------- */
 
-export type Diagram = "ab-review" | "scheduling" | "superapp" | "release";
+export type Diagram = "ab-review" | "scheduling" | "superapp" | "release" | "agents";
 
 export type CaseStudy = {
   id: string;
@@ -172,17 +181,18 @@ export const cases: CaseStudy[] = [
       "O superapp da Unimed reúne diversos serviços de saúde em uma única experiência mobile para mais de 8 milhões de usuários em Android e iOS.",
     problem:
       "Cada novo serviço adiciona peso. O desafio era centralizá-los sem comprometer performance nem escalabilidade.",
-    role: "Engenheiro React Native sênior construindo fluxos centrais e capacidades compartilhadas da plataforma.",
+    role: "Engenheiro React Native sênior construindo fluxos centrais, biometria e capacidades compartilhadas da plataforma.",
     decisions: [
       "Construir sobre a Nova Arquitetura do React Native (Fabric, TurboModules e JSI).",
       "Publicar atualizações over-the-air com CodePush e hot-updater para encurtar o ciclo de feedback.",
       "Estruturar as notificações no OneSignal como uma capacidade da qual todo módulo pode depender.",
       "Conectar fluxos de gamificação a dispositivos IoT e otimizar o gerenciamento de arquivos.",
+      "Estruturar a base de testes automatizados, de 3 arquivos para 215 suítes, para que o app cresça com segurança.",
     ],
     outcome:
       "Uma experiência moderna e unificada, que elevou a percepção de valor do app e reduziu custos operacionais.",
     metric: { value: "8M+", label: "usuários por release" },
-    stack: ["React Native", "TypeScript", "Fabric", "TurboModules", "JSI", "OneSignal", "CodePush", "IoT"],
+    stack: ["React Native", "TypeScript", "Fabric", "TurboModules", "JSI", "OneSignal", "CodePush", "Jest", "IoT"],
     diagram: "superapp",
     links: [
       { label: "App Store", href: "https://apps.apple.com/br/app/unimed/id6741066760", external: true },
@@ -214,6 +224,27 @@ export const cases: CaseStudy[] = [
     metric: { value: "dias → min", label: "tempo de release" },
     stack: ["React Native", "TypeScript", "CI/CD", "Open source", "Tipagem de componentes"],
     diagram: "release",
+  },
+  {
+    id: "agents",
+    company: "Yuni Digital · Unimed",
+    period: "2024 — atual",
+    title: "Agentes de IA no ciclo de desenvolvimento",
+    lede: "Automatizar o que se repete para o time focar no que exige julgamento.",
+    context:
+      "O time do superapp da Unimed trabalha no Azure DevOps, com um fluxo de Pull Requests, Code Review e releases que se repete a cada entrega.",
+    problem:
+      "Abrir PRs, fazer a primeira rodada de revisão e preparar releases são tarefas recorrentes que consomem tempo de engenharia e dependem de conhecer as convenções do projeto.",
+    role: "Criei as automações com Claude Code, AI Agents e Agent Skills e ajudei a disseminar o desenvolvimento assistido por IA no time.",
+    decisions: [
+      "Versionar o contexto técnico do projeto em AGENTS.md, para que os agentes sigam as mesmas convenções que o time.",
+      "Transformar cada tarefa recorrente em uma Agent Skill: criação de Pull Requests, Code Review e preparação de releases.",
+      "Orquestrar os agentes integrados ao Azure DevOps, onde o time já trabalha, em vez de criar uma ferramenta paralela.",
+    ],
+    outcome:
+      "PRs, revisões e preparação de releases passaram a contar com fluxos automatizados que seguem os padrões do projeto, e o desenvolvimento assistido por IA virou prática do time.",
+    stack: ["Claude Code", "AI Agents", "Agent Skills", "Agent Orchestration", "AGENTS.md", "Azure DevOps"],
+    diagram: "agents",
   },
 ];
 
@@ -256,10 +287,10 @@ export const disciplines: Discipline[] = [
     evidence: [
       "Superapp que centraliza serviços de saúde na Yuni Digital",
       "Navegação unificada para múltiplos perfis de cliente na Magnetis",
-      "Definição de arquitetura e de tecnologias como líder técnico na hooney+",
+      "Definição de arquitetura e de tecnologias como CTO na hooney+",
       "MVP arquitetado do zero até a publicação nas lojas na ioasys",
     ],
-    tools: ["React Native", "TypeScript", "Expo", "React Navigation", "Fabric", "JSI"],
+    tools: ["React Native", "TypeScript", "Expo", "React Navigation", "Redux Toolkit", "Zustand", "React Query", "Fabric", "JSI"],
   },
   {
     id: "performance",
@@ -279,12 +310,13 @@ export const disciplines: Discipline[] = [
     principle: "Conectar as plataformas sem vazar complexidade.",
     body: "À vontade dos dois lados da bridge: TurboModules, particularidades de iOS e Android, SDKs de terceiros e hardware, encapsulados em APIs que o time de produto consegue usar.",
     evidence: [
+      "Reconhecimento facial e liveness detection para cadastro, autenticação e recuperação de acesso no superapp da Unimed",
       "Liveness com o SDK da Unico, migrado de Bridge nativa para WebView na MB Labs",
       "Fluxos de gamificação conectados a dispositivos IoT",
       "Plataforma de notificações com OneSignal",
       "Trabalho nativo com Java/Kotlin desde o início da carreira",
     ],
-    tools: ["TurboModules", "Android", "iOS", "Kotlin/Java", "OneSignal"],
+    tools: ["TurboModules", "Vision Camera", "Android", "iOS", "Kotlin/Java", "OneSignal"],
   },
   {
     id: "design-systems",
@@ -317,10 +349,23 @@ export const disciplines: Discipline[] = [
     evidence: [
       "Releases para mais de 8 milhões de usuários do superapp da Unimed em Android e iOS",
       "Releases semanais para mais de 100 mil usuários com zero incidentes",
+      "Base de testes de 3 arquivos para 215 suítes e mais de 1.700 testes",
       "Tempo de release de biblioteca reduzido de dias para minutos",
       "Distribuição automatizada com Fastlane e Firebase App Distribution",
     ],
-    tools: ["Azure DevOps", "GitHub Actions", "Fastlane", "Firebase App Distribution", "CodePush", "Jest"],
+    tools: ["Azure DevOps", "GitHub Actions", "Fastlane", "Firebase App Distribution", "CodePush", "Jest", "React Native Testing Library"],
+  },
+  {
+    id: "ai",
+    title: "Engenharia Assistida por IA",
+    principle: "Automatizar o repetitivo, revisar o que importa.",
+    body: "Uso Claude Code, AI Agents e Agent Skills para tirar do caminho as etapas repetitivas do ciclo de desenvolvimento, com contexto técnico versionado no repositório para que os agentes trabalhem do jeito que o time trabalha.",
+    evidence: [
+      "Criação de Pull Requests, Code Review e preparação de releases automatizados com AI Agents no Azure DevOps",
+      "Contexto técnico do projeto estruturado em AGENTS.md",
+      "Adoção de desenvolvimento assistido por IA disseminada no time da Yuni Digital",
+    ],
+    tools: ["Claude Code", "AI Agents", "Agent Skills", "Agent Orchestration", "Gemini", "Azure DevOps"],
   },
   {
     id: "ux",
@@ -359,11 +404,14 @@ export const experience: Role[] = [
     end: "atual",
     current: true,
     domain: "Saúde",
-    summary: "Construindo o superapp da Unimed: uma experiência mobile para mais de 8 milhões de usuários.",
+    summary:
+      "Construindo o superapp de saúde da Unimed do Brasil, para beneficiários e médicos cooperados: uma experiência mobile para mais de 8 milhões de usuários.",
     highlights: [
-      "Arquitetura com Fabric, TurboModules e JSI, e atualizações OTA via CodePush e hot-updater.",
-      "Fluxos de gamificação conectados a dispositivos IoT.",
-      "Estruturação das notificações com OneSignal e otimização do gerenciamento de arquivos.",
+      "Reconhecimento facial para cadastro, autenticação e recuperação de acesso, com liveness detection e integração de provedores biométricos.",
+      "Infraestrutura de testes com Jest e React Native Testing Library: de 3 arquivos ativos para 215 suítes e mais de 1.700 testes.",
+      "Automação de Pull Requests, Code Review e preparação de releases com Claude Code, AI Agents e Agent Skills integrados ao Azure DevOps.",
+      "Reembolso, prontuário eletrônico, teleconsulta, programas de saúde, gamificação com dispositivos IoT e modo offline.",
+      "Arquitetura com Fabric, TurboModules e JSI, atualizações OTA via CodePush e hot-updater e notificações com OneSignal.",
     ],
   },
   {
@@ -383,13 +431,15 @@ export const experience: Role[] = [
   },
   {
     company: "hooney+",
-    role: "Líder Técnico",
+    role: "CTO & Líder Técnico",
     start: "abr 2025",
     end: "dez 2025",
     domain: "Liderança técnica",
-    summary: "Definição de arquitetura, escolha de tecnologias e organização de squads multidisciplinares.",
+    summary:
+      "Liderança da estratégia tecnológica: definição de arquitetura, escolha de tecnologias e organização de squads multidisciplinares.",
     highlights: [
       "Cultura de colaboração, ownership e melhoria contínua nos squads.",
+      "Gestão de engenharia: alinhamento de prioridades, acompanhamento de entregas e evolução da maturidade técnica dos times.",
       "Alinhamento entre tecnologia e negócio, com foco em qualidade, escalabilidade e impacto para o usuário.",
     ],
   },

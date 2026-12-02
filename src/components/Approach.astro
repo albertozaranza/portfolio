@@ -1,23 +1,25 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
-import { disciplines } from "../data/profile";
+import { getContent } from "../data/content";
+import { getLang, useTranslations } from "../i18n";
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang).approach;
+const { disciplines } = getContent(lang);
 
 const total = String(disciplines.length).padStart(2, "0");
 ---
 
 <section class="approach" id="approach" aria-labelledby="approach-title">
   <div class="container">
-    <SectionHeader index="03" eyebrow="Abordagem" id="approach-title">
-      Como penso <span class="serif">e construo.</span>
-      <p slot="intro">
-        A interface é a parte visível. O resto é arquitetura, performance, entrega e o ciclo de feedback
-        que mostra se tudo isso funcionou.
-      </p>
+    <SectionHeader index="03" eyebrow={t.eyebrow} id="approach-title">
+      {t.title} <span class="serif">{t.titleAccent}</span>
+      <p slot="intro">{t.intro}</p>
     </SectionHeader>
 
     <!-- Desktop: tabs -->
     <div class="tabs" data-tabs data-reveal>
-      <div class="tabs__list" role="tablist" aria-label="Disciplinas de engenharia" aria-orientation="vertical">
+      <div class="tabs__list" role="tablist" aria-label={t.tablist} aria-orientation="vertical">
         {
           disciplines.map((d, i) => (
             <button
@@ -46,7 +48,7 @@ const total = String(disciplines.length).padStart(2, "0");
               </p>
               <p class="panel__principle serif">{d.principle}</p>
               <p class="panel__body">{d.body}</p>
-              <p class="label">Na prática</p>
+              <p class="label">{t.inPractice}</p>
               <ul class="panel__evidence">
                 {d.evidence.map((e) => <li>{e}</li>)}
               </ul>
@@ -72,7 +74,7 @@ const total = String(disciplines.length).padStart(2, "0");
             <div class="acc__body">
               <p class="panel__principle serif">{d.principle}</p>
               <p class="panel__body">{d.body}</p>
-              <p class="label">Na prática</p>
+              <p class="label">{t.inPractice}</p>
               <ul class="panel__evidence">
                 {d.evidence.map((e) => <li>{e}</li>)}
               </ul>

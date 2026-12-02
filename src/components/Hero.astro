@@ -1,7 +1,12 @@
 ---
 import { Image } from "astro:assets";
 import portrait from "../assets/profile.webp";
-import { experience, identity } from "../data/profile";
+import { getContent } from "../data/content";
+import { getLang, useTranslations } from "../i18n";
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang).hero;
+const { experience, identity } = getContent(lang);
 
 const companies = experience.map((r) => r.company);
 ---
@@ -10,19 +15,19 @@ const companies = experience.map((r) => r.company);
   <div class="container">
     <div class="hero__meta grid-12" data-reveal>
       <p class="meta meta--role">
-        <span class="label">Cargo</span>
+        <span class="label">{t.role}</span>
         <span>{identity.role}</span>
       </p>
       <p class="meta meta--stack">
-        <span class="label">Foco</span>
+        <span class="label">{t.focus}</span>
         <span>React Native · iOS · Android</span>
       </p>
       <p class="meta meta--loc">
-        <span class="label">Baseado no</span>
+        <span class="label">{t.basedIn}</span>
         <span>{identity.location} · {identity.timezoneLabel}</span>
       </p>
       <p class="meta meta--status">
-        <span class="label">Status</span>
+        <span class="label">{t.status}</span>
         <span class="status"><span class="status__dot" aria-hidden="true"></span>{identity.availability}</span>
       </p>
     </div>
@@ -57,29 +62,29 @@ const companies = experience.map((r) => r.company);
 
     <div class="hero__body grid-12">
       <p class="hero__tagline" data-reveal style="--d:3">
-        Construindo experiências mobile <span class="serif signal">escaláveis.</span>
+        {t.tagline} <span class="serif signal">{t.taglineAccent}</span>
       </p>
       <div class="hero__intro" data-reveal style="--d:4">
         <p>{identity.summary}</p>
         <div class="hero__ctas">
           <a class="btn" href="#work">
-            Ver trabalhos
+            {t.seeWork}
             <svg class="arrow arrow--down" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
               <path d="M7 1v12M1.5 7.5 7 13l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.5"></path>
             </svg>
           </a>
-          <a class="btn btn--ghost" href="#contact">Entrar em contato</a>
+          <a class="btn btn--ghost" href="#contact">{t.getInTouch}</a>
         </div>
       </div>
     </div>
 
     <div class="hero__foot" data-reveal style="--d:5">
-      <span class="label">Experiência em</span>
+      <span class="label">{t.experienceAt}</span>
       <ul class="hero__companies">
         {companies.map((c) => <li>{c}</li>)}
       </ul>
-      <a class="hero__scroll label" href="#impact" aria-label="Rolar até Impacto">
-        Rolar <span class="hero__scroll-line" aria-hidden="true"></span>
+      <a class="hero__scroll label" href="#impact" aria-label={t.scrollTo}>
+        {t.scroll} <span class="hero__scroll-line" aria-hidden="true"></span>
       </a>
     </div>
   </div>

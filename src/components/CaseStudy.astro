@@ -1,5 +1,6 @@
 ---
 import type { CaseStudy } from "../data/profile";
+import { getLang, useTranslations } from "../i18n";
 
 export type CaseLayout = "feature" | "wide" | "inverse" | "split";
 
@@ -10,6 +11,7 @@ interface Props {
 }
 
 const { data, index, layout } = Astro.props;
+const t = useTranslations(getLang(Astro.url)).case;
 const n = String(index + 1).padStart(2, "0");
 const titleId = `case-${data.id}`;
 ---
@@ -17,7 +19,7 @@ const titleId = `case-${data.id}`;
 <article class:list={["case", `case--${layout}`]} aria-labelledby={titleId} data-reveal-group>
   <header class="case__head" data-reveal>
     <p class="case__meta label">
-      <span class="case__n">Case {n}</span>
+      <span class="case__n">{t.label} {n}</span>
       <span>{data.company}</span>
       <span>{data.period}</span>
     </p>
@@ -41,28 +43,28 @@ const titleId = `case-${data.id}`;
   <div class="case__body">
     <dl class="case__facts" data-reveal style="--d:1">
       <div>
-        <dt class="label">Contexto</dt>
+        <dt class="label">{t.context}</dt>
         <dd>{data.context}</dd>
       </div>
       <div>
-        <dt class="label">Problema</dt>
+        <dt class="label">{t.problem}</dt>
         <dd>{data.problem}</dd>
       </div>
       <div>
-        <dt class="label">Meu papel</dt>
+        <dt class="label">{t.role}</dt>
         <dd>{data.role}</dd>
       </div>
     </dl>
 
     <div class="case__decisions" data-reveal style="--d:2">
-      <p class="label">Decisões</p>
+      <p class="label">{t.decisions}</p>
       <ol>
         {data.decisions.map((d) => <li>{d}</li>)}
       </ol>
     </div>
 
     <div class="case__outcome" data-reveal style="--d:3">
-      <p class="label">Resultado</p>
+      <p class="label">{t.outcome}</p>
       {
         data.metric && (
           <p class="case__metric">
@@ -73,7 +75,7 @@ const titleId = `case-${data.id}`;
       }
       <p class="case__outcome-text">{data.outcome}</p>
       <p class="case__stack">
-        <span class="sr-only">Tecnologias: </span>
+        <span class="sr-only">{t.stack}</span>
         {data.stack.map((s) => <span>{s}</span>)}
       </p>
       {

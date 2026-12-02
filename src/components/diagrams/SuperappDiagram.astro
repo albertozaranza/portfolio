@@ -1,21 +1,19 @@
 ---
-const modules = [
-  { name: "Serviços de saúde", note: "centralizados" },
-  { name: "Notificações", note: "OneSignal" },
-  { name: "Gamificação", note: "↔ dispositivos IoT" },
-  { name: "Gestão de arquivos", note: "otimizada" },
-];
+import { getLang, useTranslations } from "../../i18n";
+
+const t = useTranslations(getLang(Astro.url)).diagrams.superapp;
+const { modules } = t;
 ---
 
-<figure class="ad" role="img" aria-label="Arquitetura esquemática: um shell de superapp hospeda serviços de saúde, notificações, gamificação conectada a IoT e gestão de arquivos, sobre a Nova Arquitetura do React Native, com atualizações over-the-air.">
+<figure class="ad" role="img" aria-label={t.aria}>
   <div class="ad__ota">
-    <span class="label">Atualizações OTA</span>
+    <span class="label">{t.ota}</span>
     <span>CodePush · hot-updater</span>
     <span class="ad__ota-line" aria-hidden="true"></span>
   </div>
 
   <div class="ad__shell">
-    <p class="ad__shell-name">Shell do superapp</p>
+    <p class="ad__shell-name">{t.shell}</p>
     <ul class="ad__modules">
       {
         modules.map((m, i) => (
@@ -37,7 +35,7 @@ const modules = [
     <span>iOS</span>
     <span>Android</span>
   </div>
-  <figcaption class="label ad__cap">Esquemático · simplificado</figcaption>
+  <figcaption class="label ad__cap">{t.caption}</figcaption>
 </figure>
 
 <style>

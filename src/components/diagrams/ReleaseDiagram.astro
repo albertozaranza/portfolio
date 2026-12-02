@@ -1,22 +1,24 @@
 ---
-const manual = ["Preparar", "Build", "Validar", "Publicar"];
-const auto = ["Merge", "Pipeline automatizado", "Publicado"];
+import { getLang, useTranslations } from "../../i18n";
+
+const t = useTranslations(getLang(Astro.url)).diagrams.release;
+const { manual, auto } = t;
 ---
 
-<figure class="rl" role="img" aria-label="Esquema: o release da biblioteca passou de um processo manual de vários dias para um pipeline automatizado que termina em minutos.">
+<figure class="rl" role="img" aria-label={t.aria}>
   <div class="rl__row">
-    <p class="rl__head"><span class="label">Antes</span><span class="rl__time">dias</span></p>
+    <p class="rl__head"><span class="label">{t.before}</span><span class="rl__time">{t.days}</span></p>
     <ol class="rl__track rl__track--manual">
       {manual.map((s) => <li>{s}</li>)}
     </ol>
   </div>
   <div class="rl__row rl__row--after">
-    <p class="rl__head"><span class="label">Depois</span><span class="rl__time signal">minutos</span></p>
+    <p class="rl__head"><span class="label">{t.after}</span><span class="rl__time signal">{t.minutes}</span></p>
     <ol class="rl__track rl__track--auto">
       {auto.map((s) => <li>{s}</li>)}
     </ol>
   </div>
-  <figcaption class="label">Esquemático · etapas simplificadas</figcaption>
+  <figcaption class="label">{t.caption}</figcaption>
 </figure>
 
 <style>

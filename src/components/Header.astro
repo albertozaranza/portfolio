@@ -1,15 +1,20 @@
 ---
-import { identity, navigation, socials } from "../data/profile";
+import { getContent, socials } from "../data/content";
+import { getLang, homePath, langs, languages, useTranslations } from "../i18n";
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang).header;
+const { identity, navigation } = getContent(lang);
 ---
 
 <header class="header" data-header data-scrolled="false" data-hidden="false">
   <div class="header__bar container">
-    <a href="#top" class="brand" aria-label={`${identity.name}, voltar ao topo`}>
+    <a href="#top" class="brand" aria-label={t.home(identity.name)}>
       <span class="brand__mark" aria-hidden="true">AZ</span>
       <span class="brand__name">{identity.name}</span>
     </a>
 
-    <nav class="nav" aria-label="Principal">
+    <nav class="nav" aria-label={t.nav}>
       <ol class="nav__list">
         {
           navigation.map((item, i) => (
@@ -27,25 +32,62 @@ import { identity, navigation, socials } from "../data/profile";
     </nav>
 
     <div class="header__tools">
-      <span class="clock label" title="Horário local no Brasil">
+      <span class="clock label" title={t.clockTitle}>
         <span class="clock__dot" aria-hidden="true"></span>
-        <span class="sr-only">Horário local</span>
+        <span class="sr-only">{t.clockSr}</span>
         BR <time data-clock={identity.timezone}>--:--</time>
       </span>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema de cores">
+      <details class="lang" data-lang>
+        <summary class="lang__toggle" aria-label={`${t.language}: ${languages[lang].label}`}>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+            <path d="M3.75 12h16.5M12 3.75c2.2 2.3 3.3 5 3.3 8.25s-1.1 5.95-3.3 8.25c-2.2-2.3-3.3-5-3.3-8.25s1.1-5.95 3.3-8.25Z" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+          </svg>
+          <span aria-hidden="true">{languages[lang].short}</span>
+        </summary>
+        <ul class="lang__menu">
+          {
+            langs.map((l) => (
+              <li>
+                <a
+                  class="lang__option"
+                  href={homePath(l)}
+                  hreflang={languages[l].code}
+                  lang={languages[l].code}
+                  aria-current={l === lang ? "page" : undefined}
+                  data-lang-link
+                >
+                  <span>{languages[l].label}</span>
+                  <span class="label">{languages[l].code}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+      <button
+        class="theme-toggle"
+        type="button"
+        data-theme-toggle
+        aria-label={t.theme}
+        data-label-dark={t.themeToDark}
+        data-label-light={t.themeToLight}
+      >
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
           <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
           <path d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" fill="currentColor"></path>
         </svg>
       </button>
-      <a class="btn header__cta" href="#contact">Vamos conversar</a>
+      <a class="btn header__cta" href="#contact">{t.cta}</a>
       <button
         class="menu-toggle"
         type="button"
         data-menu-toggle
         aria-expanded="false"
         aria-controls="mobile-menu"
-        aria-label="Abrir menu"
+        aria-label={t.menuOpen}
+        data-label-open={t.menuOpen}
+        data-label-close={t.menuClose}
       >
         <span></span><span></span>
       </button>
@@ -55,7 +97,7 @@ import { identity, navigation, socials } from "../data/profile";
 </header>
 
 <div class="menu" id="mobile-menu" data-menu inert>
-  <nav class="container menu__inner" aria-label="Mobile">
+  <nav class="container menu__inner" aria-label={t.mobileNav}>
     <ol class="menu__list">
       {
         navigation.map((item, i) => (
@@ -70,7 +112,7 @@ import { identity, navigation, socials } from "../data/profile";
       <li style={`--i:${navigation.length}`}>
         <a href="#contact">
           <span class="label">{String(navigation.length + 1).padStart(2, "0")}</span>
-          Contato
+          {t.contact}
         </a>
       </li>
     </ol>
@@ -220,6 +262,85 @@ import { identity, navigation, socials } from "../data/profile";
     50% {
       opacity: 0.25;
     }
+  }
+
+  /* Language switcher -------------------------------------------------- */
+  .lang {
+    position: relative;
+  }
+
+  .lang__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: box-shadow 0.3s;
+  }
+
+  .lang__toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .lang__toggle:hover,
+  .lang[open] .lang__toggle {
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+
+  .lang__menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 2;
+    min-width: 190px;
+    padding: 6px;
+    border-radius: var(--radius);
+    background: var(--paper);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 24px 48px -24px rgb(0 0 0 / 0.35);
+    animation: lang-in 0.35s var(--ease-out);
+  }
+
+  @keyframes lang-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
+  .lang__option {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .lang__option:hover,
+  .lang__option:focus-visible {
+    background: var(--paper-2);
+    color: var(--ink);
+  }
+
+  .lang__option[aria-current="page"] {
+    color: var(--ink);
+  }
+
+  .lang__option[aria-current="page"] .label {
+    color: var(--signal-ink);
   }
 
   .theme-toggle {

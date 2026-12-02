@@ -1,11 +1,13 @@
 ---
-const before = ["Usuário", "Liga para o suporte", "Atendente trata a solicitação", "Confirmação"];
-const after = ["Usuário", "Fluxo self-service no app", "Confirmação"];
+import { getLang, useTranslations } from "../../i18n";
+
+const t = useTranslations(getLang(Astro.url)).diagrams.scheduling;
+const { before, after } = t;
 ---
 
-<figure class="sd" role="img" aria-label="Esquema: antes, o agendamento exigia uma ligação para o suporte; depois, o usuário conclui tudo em um fluxo self-service no app.">
+<figure class="sd" role="img" aria-label={t.aria}>
   <div class="sd__lane">
-    <p class="label sd__tag">Antes</p>
+    <p class="label sd__tag">{t.beforeLabel}</p>
     <ol class="sd__flow">
       {
         before.map((s, i) => (
@@ -17,7 +19,7 @@ const after = ["Usuário", "Fluxo self-service no app", "Confirmação"];
     </ol>
   </div>
   <div class="sd__lane sd__lane--after">
-    <p class="label sd__tag">Depois</p>
+    <p class="label sd__tag">{t.afterLabel}</p>
     <ol class="sd__flow">
       {
         after.map((s, i) => (
@@ -29,9 +31,9 @@ const after = ["Usuário", "Fluxo self-service no app", "Confirmação"];
     </ol>
   </div>
   <figcaption class="label sd__cap">
-    <span><i class="key key--human"></i> depende do time de suporte</span>
-    <span><i class="key key--app"></i> self-service</span>
-    <span>Esquemático</span>
+    <span><i class="key key--human"></i> {t.human}</span>
+    <span><i class="key key--app"></i> {t.app}</span>
+    <span>{t.schematic}</span>
   </figcaption>
 </figure>
 

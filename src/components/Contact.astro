@@ -1,7 +1,12 @@
 ---
 import fs from "node:fs";
 import path from "node:path";
-import { identity, resumeFile, socials } from "../data/profile";
+import { getContent, resumeFile, socials } from "../data/content";
+import { getLang, useTranslations } from "../i18n";
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang).contact;
+const { identity } = getContent(lang);
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 // Only render the résumé link when the PDF is actually shipped in /public.
@@ -9,10 +14,10 @@ const hasResume = fs.existsSync(path.join(process.cwd(), "public", resumeFile));
 const year = new Date().getFullYear();
 
 const links = [
-  { ...socials.linkedin, note: "Perfil e recomendações" },
-  { ...socials.github, note: "Código e projetos pessoais" },
+  { ...socials.linkedin, note: t.linkedinNote },
+  { ...socials.github, note: t.githubNote },
   ...(hasResume
-    ? [{ label: "Currículo", href: `${base}/${resumeFile}`, external: true, note: "PDF", download: true }]
+    ? [{ label: t.resume, href: `${base}/${resumeFile}`, external: true, note: "PDF", download: true }]
     : []),
 ];
 ---
@@ -20,31 +25,31 @@ const links = [
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="container">
     <p class="contact__eyebrow label" data-reveal>
-      <span class="signal">06</span> — Contato
+      <span class="signal">06</span> — {t.eyebrow}
     </p>
 
     <h2 class="contact__title" id="contact-title" data-reveal-group>
-      <span class="mask" style="--d:0"><span>Seu produto precisa</span></span>
-      <span class="mask" style="--d:1"><span>escalar no mobile?</span></span>
-      <span class="mask" style="--d:2"><span class="serif signal">Vamos conversar.</span></span>
+      <span class="mask" style="--d:0"><span>{t.titleLines[0]}</span></span>
+      <span class="mask" style="--d:1"><span>{t.titleLines[1]}</span></span>
+      <span class="mask" style="--d:2"><span class="serif signal">{t.titleAccent}</span></span>
     </h2>
 
     <div class="contact__grid">
       <div class="contact__mail" data-reveal>
         <p class="contact__copy">
-          Gosto de conversar com lideranças de engenharia, recrutadores e times construindo algo ambicioso.
+          {t.copy}
           {identity.availability}.
         </p>
         <div class="mail">
           <a class="mail__link" href={`mailto:${identity.email}`}>
             <span class="link-draw">{identity.email}</span>
           </a>
-          <button class="mail__copy" type="button" data-copy={identity.email} data-copied="false">
+          <button class="mail__copy" type="button" data-copy={identity.email} data-copied="false" data-copied-label={t.copied}>
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
               <rect x="4" y="4" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"></rect>
               <path d="M10 2.5V2a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.3"></path>
             </svg>
-            <span data-copy-status aria-live="polite">Copiar e-mail</span>
+            <span data-copy-status aria-live="polite">{t.copyEmail}</span>
           </button>
         </div>
       </div>
@@ -71,8 +76,8 @@ const links = [
 
     <footer class="footer">
       <p class="label">© {year} {identity.name}</p>
-      <p class="label">Desenhado e construído com Astro. Sem rastreadores.</p>
-      <a class="label footer__top" href="#top">Voltar ao topo ↑</a>
+      <p class="label">{t.builtWith}</p>
+      <a class="label footer__top" href="#top">{t.backToTop}</a>
     </footer>
   </div>
 </section>

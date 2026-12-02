@@ -15,7 +15,8 @@ Live at **https://albertozaranza.github.io/portfolio/**
 
 ```
 src/
-├── data/profile.ts        # Single source of truth for all content
+├── data/profile.ts        # Résumé content (pt-BR); profile.en.ts / profile.es.ts mirror it
+├── i18n/                  # Languages, URL helpers and interface copy
 ├── components/
 │   ├── Hero / Impact / Work / Approach / Experience / About / Contact
 │   ├── CaseStudy.astro    # One component, four layouts (feature, wide, inverse, split)
@@ -27,7 +28,11 @@ src/
 
 ## Editing content
 
-Everything lives in `src/data/profile.ts`:
+Résumé content lives in `src/data/profile.ts` (pt-BR, served at `/`), mirrored in
+`profile.en.ts` (`/en/`) and `profile.es.ts` (`/es/`). Interface copy (headings, buttons,
+diagram labels) lives in `src/i18n/ui.ts`. When a fact changes, update all three languages.
+
+In `src/data/profile.ts`:
 
 - `identity.availability` — status line shown in the hero and contact sections.
 - `cases[].media` — add real screenshots (`{ src, alt }`) and they render next to the diagram.

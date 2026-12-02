@@ -5,7 +5,14 @@ import ReviewDiagram from "./diagrams/ReviewDiagram.astro";
 import SchedulingDiagram from "./diagrams/SchedulingDiagram.astro";
 import SuperappDiagram from "./diagrams/SuperappDiagram.astro";
 import ReleaseDiagram from "./diagrams/ReleaseDiagram.astro";
-import { cases, sideProjects, type Diagram } from "../data/profile";
+import AgentsDiagram from "./diagrams/AgentsDiagram.astro";
+import type { Diagram } from "../data/profile";
+import { getContent } from "../data/content";
+import { getLang, useTranslations } from "../i18n";
+
+const lang = getLang(Astro.url);
+const t = useTranslations(lang).work;
+const { cases, sideProjects } = getContent(lang);
 
 const layouts: CaseLayout[] = ["feature", "wide", "inverse", "split"];
 const diagrams: Record<Diagram, typeof ReviewDiagram> = {
@@ -13,17 +20,15 @@ const diagrams: Record<Diagram, typeof ReviewDiagram> = {
   scheduling: SchedulingDiagram,
   superapp: SuperappDiagram,
   release: ReleaseDiagram,
+  agents: AgentsDiagram,
 };
 ---
 
 <section class="work" id="work" aria-labelledby="work-title">
   <div class="container">
-    <SectionHeader index="02" eyebrow="Trabalhos" id="work-title">
-      Histórias de engenharia, <span class="serif">do problema à prova.</span>
-      <p slot="intro">
-        Cada case segue o mesmo caminho: o contexto, o problema, as decisões que tomei e o que mudou
-        depois que foi para produção.
-      </p>
+    <SectionHeader index="02" eyebrow={t.eyebrow} id="work-title">
+      {t.title} <span class="serif">{t.titleAccent}</span>
+      <p slot="intro">{t.intro}</p>
     </SectionHeader>
 
     <div class="work__cases">
@@ -40,7 +45,7 @@ const diagrams: Record<Diagram, typeof ReviewDiagram> = {
     </div>
 
     <aside class="side" aria-labelledby="side-title">
-      <h3 id="side-title" class="label">Também construí</h3>
+      <h3 id="side-title" class="label">{t.alsoBuilt}</h3>
       <ul>
         {
           sideProjects.map((p) => (

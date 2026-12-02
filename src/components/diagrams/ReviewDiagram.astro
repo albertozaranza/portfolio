@@ -1,11 +1,14 @@
 ---
 import Device from "./Device.astro";
+import { getLang, useTranslations } from "../../i18n";
+
+const t = useTranslations(getLang(Astro.url)).diagrams.review;
 
 const steps = 6;
 ---
 
 <div class="rd">
-  <Device label="Ilustrativo · não são telas reais do produto">
+  <Device label={t.device}>
     <div class="sk">
       <div class="sk__bar"></div>
       <div class="sk__title"></div>
@@ -14,23 +17,23 @@ const steps = 6;
       <div class="sk__row"><span></span><span></span></div>
       <div class="sk__row"><span></span><span></span></div>
     </div>
-    <div class="sheet" role="img" aria-label="Um pedido de avaliação nativo com cinco estrelas">
+    <div class="sheet" role="img" aria-label={t.sheetAria}>
       <div class="sheet__icon"></div>
-      <p class="sheet__title">Está gostando do app?</p>
-      <p class="sheet__sub">Toque em uma estrela para avaliar.</p>
+      <p class="sheet__title">{t.sheetTitle}</p>
+      <p class="sheet__sub">{t.sheetSub}</p>
       <p class="sheet__stars" aria-hidden="true">
         <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
       </p>
-      <div class="sheet__actions" aria-hidden="true"><span>Agora não</span><span>Enviar</span></div>
+      <div class="sheet__actions" aria-hidden="true"><span>{t.notNow}</span><span>{t.submit}</span></div>
     </div>
   </Device>
 
-  <div class="lanes" role="img" aria-label="Teste A/B esquemático: a variante pede a avaliação em um momento refinado da jornada.">
-    <p class="label lanes__head">A/B · em que ponto da jornada pedir</p>
+  <div class="lanes" role="img" aria-label={t.lanesAria}>
+    <p class="label lanes__head">{t.lanesHead}</p>
     {
       [
-        { name: "A", tag: "controle", at: 1 },
-        { name: "B", tag: "momento refinado", at: 4 },
+        { name: "A", tag: t.control, at: 1 },
+        { name: "B", tag: t.refined, at: 4 },
       ].map((lane) => (
         <div class:list={["lane", lane.name === "B" && "lane--b"]}>
           <span class="lane__name">{lane.name}</span>
@@ -43,7 +46,7 @@ const steps = 6;
         </div>
       ))
     }
-    <p class="label lanes__axis"><span>início da jornada</span><span>→</span></p>
+    <p class="label lanes__axis"><span>{t.axis}</span><span>→</span></p>
   </div>
 </div>
 

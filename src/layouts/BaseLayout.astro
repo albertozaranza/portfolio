@@ -2,7 +2,8 @@
 import { getImage } from "astro:assets";
 import "../styles/global.css";
 import portrait from "../assets/profile.webp";
-import { identity, socials } from "../data/profile";
+import { getContent, socials } from "../data/content";
+import { getLang, homePath, langs, languages, defaultLang, useTranslations } from "../i18n";
 
 interface Props {
   title?: string;
@@ -10,14 +11,20 @@ interface Props {
   noindex?: boolean;
 }
 
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+const { identity } = getContent(lang);
+
 const {
   title = `${identity.name} · ${identity.role}`,
-  description = `${identity.role} com mais de ${identity.years.replace("+", "")} anos construindo produtos em React Native para milhões de usuários. Arquitetura, performance, integrações nativas e entrega contínua, com resultados medidos.`,
+  description = t.meta.description(identity.role, identity.years.replace("+", "")),
   noindex = false,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Directory-style URLs end in "/", matching the hreflang alternates and what GitHub Pages serves.
+const canonicalPath = /\/$|\.\w+$/.test(Astro.url.pathname) ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(canonicalPath, Astro.site);
 const ogImage = await getImage({ src: portrait, width: 1200, height: 1200, format: "jpg", quality: 80 });
 const ogImageUrl = new URL(ogImage.src, Astro.site);
 
@@ -32,19 +39,26 @@ const jsonLd = {
   email: `mailto:${identity.email}`,
   address: { "@type": "PostalAddress", addressCountry: "BR" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Instituto Federal do Ceará (IFCE)" },
-  knowsAbout: ["React Native", "TypeScript", "Arquitetura mobile", "Performance", "iOS", "Android"],
+  knowsAbout: ["React Native", "TypeScript", t.meta.mobileArchitecture, "Performance", "iOS", "Android", "AI-assisted software engineering"],
   sameAs: [socials.linkedin.href, socials.github.href],
 };
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={languages[lang].code}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {
+      !noindex &&
+        langs.map((l) => (
+          <link rel="alternate" hreflang={languages[l].code} href={new URL(homePath(l), Astro.site)} />
+        ))
+    }
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(homePath(defaultLang), Astro.site)} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="author" content={identity.name} />
     <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)" />
@@ -53,7 +67,8 @@ const jsonLd = {
     <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
 
     <meta property="og:type" content="profile" />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={languages[lang].og} />
+    {langs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={languages[l].og} />)}
     <meta property="og:site_name" content={identity.name} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
@@ -61,7 +76,7 @@ const jsonLd = {
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="1200" />
-    <meta property="og:image:alt" content={`Retrato de ${identity.name}`} />
+    <meta property="og:image:alt" content={t.meta.portraitAlt(identity.name)} />
     <meta property="profile:first_name" content={identity.firstName} />
     <meta property="profile:last_name" content={identity.lastName} />
     <meta name="twitter:card" content="summary" />
@@ -90,7 +105,7 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
-    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+    <a class="skip-link" href="#main">{t.meta.skipLink}</a>
     <slot />
     <script>
       import { initMotion } from "../scripts/motion";

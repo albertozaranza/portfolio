@@ -2,20 +2,26 @@
 import { Image } from "astro:assets";
 import SectionHeader from "./SectionHeader.astro";
 import portrait from "../assets/profile.webp";
-import { education, identity } from "../data/profile";
+import { getContent } from "../data/content";
+import { getLang, useTranslations } from "../i18n";
+
+const lang = getLang(Astro.url);
+const ui = useTranslations(lang);
+const t = ui.about;
+const { education, identity } = getContent(lang);
 ---
 
 <section class="about" id="about" aria-labelledby="about-title">
   <div class="container">
-    <SectionHeader index="05" eyebrow="Sobre" id="about-title">
-      Um pouco <span class="serif">além do código.</span>
+    <SectionHeader index="05" eyebrow={t.eyebrow} id="about-title">
+      {t.title} <span class="serif">{t.titleAccent}</span>
     </SectionHeader>
 
     <div class="about__grid">
       <figure class="about__photo" data-reveal>
         <Image
           src={portrait}
-          alt={`Retrato de ${identity.name}`}
+          alt={ui.meta.portraitAlt(identity.name)}
           width={1100}
           widths={[360, 560, 800, 1100]}
           sizes="(max-width: 899px) 92vw, 38vw"
@@ -27,40 +33,24 @@ import { education, identity } from "../data/profile";
 
       <div class="about__text">
         <p class="about__lead" data-reveal>
-          Comecei a construir software em uma instituição pública, mapeando comércios locais para que
-          políticas públicas pudessem ser decididas com dados. <span class="serif">Isso moldou como trabalho até hoje.</span>
+          {t.lead} <span class="serif">{t.leadAccent}</span>
         </p>
         <div class="about__body" data-reveal style="--d:1">
-          <p>
-            Estudei Ciência da Computação no Instituto Federal do Ceará (IFCE), onde passei dois anos como
-            desenvolvedor mobile em um sistema geoespacial que mapeou cerca de 100 estabelecimentos
-            comerciais. A lição ficou: software importa na medida em que melhora uma decisão ou o dia de
-            alguém.
-          </p>
-          <p>
-            Desde então construí produtos mobile em saúde, fintech, mobilidade e agronegócio, em estúdios
-            de produto e em grandes empresas. O que mais gosto é do ciclo completo: entender o produto,
-            manter a arquitetura simples o bastante para evoluir e conferir em produção se o que entregamos
-            realmente ajudou.
-          </p>
-          <p>
-            No caminho, fui mentor de uma turma de introdução à programação em um centro de inclusão
-            digital e construí a landing page do Coding Aracati, uma comunidade local de tecnologia.
-          </p>
+          {t.body.map((p) => <p>{p}</p>)}
         </div>
 
         <dl class="about__facts" data-reveal style="--d:2">
           <div>
-            <dt class="label">Formação</dt>
+            <dt class="label">{t.education}</dt>
             <dd>{education.degree}<br /><span class="muted">{education.school}, {education.period}</span></dd>
           </div>
           <div>
-            <dt class="label">Baseado no</dt>
+            <dt class="label">{t.basedIn}</dt>
             <dd>{identity.location}<br /><span class="muted">{identity.timezoneLabel}</span></dd>
           </div>
           <div>
-            <dt class="label">Experiência</dt>
-            <dd>{identity.years} anos com React Native<br /><span class="muted">React · TypeScript · iOS · Android</span></dd>
+            <dt class="label">{t.experience}</dt>
+            <dd>{t.yearsWith(identity.years)}<br /><span class="muted">React · TypeScript · iOS · Android</span></dd>
           </div>
         </dl>
       </div>

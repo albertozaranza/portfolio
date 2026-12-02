@@ -1,0 +1,250 @@
+---
+import { getLang, useTranslations } from "../../i18n";
+
+const t = useTranslations(getLang(Astro.url)).diagrams.agents;
+---
+
+<figure class="ag" role="img" aria-label={t.aria}>
+  <div class="ag__ctx">
+    <span class="label">{t.context}</span>
+    <span class="ag__file">AGENTS.md</span>
+  </div>
+
+  <span class="ag__wire" aria-hidden="true"></span>
+
+  <div class="ag__orch">
+    <span class="ag__pulse" aria-hidden="true"></span>
+    <div>
+      <p class="ag__orch-name">Claude Code</p>
+      <p class="label">{t.orchestration}</p>
+    </div>
+  </div>
+
+  <ol class="ag__skills">
+    {
+      t.skills.map((s, i) => (
+        <li style={`--i:${i}`}>
+          <span class="label">{t.skill} {String(i + 1).padStart(2, "0")}</span>
+          <span class="ag__skill-name">{s}</span>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="ag__target">
+    <span>Azure DevOps</span>
+    <span class="label">{t.target}</span>
+  </div>
+
+  <figcaption class="label ag__cap">{t.caption}</figcaption>
+</figure>
+
+<style>
+  .ag {
+    --stem: 20px;
+    display: grid;
+    padding: clamp(20px, 3vw, 32px);
+    border-radius: var(--radius);
+    background: var(--paper-2);
+    font-size: 0.9rem;
+  }
+
+  /* Project context --------------------------------------------------------- */
+  .ag__ctx {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--paper);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+
+  .ag__file {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--signal-ink);
+  }
+
+  /* Animated connector from context to orchestrator ------------------------- */
+  .ag__wire {
+    justify-self: center;
+    width: 1px;
+    height: 28px;
+    background: linear-gradient(180deg, var(--signal) 0 40%, transparent 40%) 0 0 / 1px 10px repeat-y;
+    animation: ag-flow 1s linear infinite;
+  }
+
+  @keyframes ag-flow {
+    to {
+      background-position: 0 10px;
+    }
+  }
+
+  /* Orchestrator ------------------------------------------------------------ */
+  .ag__orch {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .ag__orch .label {
+    color: inherit;
+    opacity: 0.6;
+  }
+
+  .ag__orch-name {
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .ag__pulse {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--signal);
+    animation: ag-ring 2.4s var(--ease-out) infinite;
+  }
+
+  @keyframes ag-ring {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 60%, transparent);
+    }
+    80%,
+    100% {
+      box-shadow: 0 0 0 10px transparent;
+    }
+  }
+
+  /* Skills: fan out from the orchestrator, fan back in to Azure DevOps ------ */
+  .ag__skills {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding-block: var(--stem);
+  }
+
+  /* Horizontal rails joining the centers of the first and last column. */
+  .ag__skills::before,
+  .ag__skills::after {
+    content: "";
+    position: absolute;
+    left: calc((100% - 16px) / 6);
+    right: calc((100% - 16px) / 6);
+    height: 1px;
+    background: var(--line-strong);
+  }
+
+  .ag__skills::before {
+    top: 0;
+  }
+
+  .ag__skills::after {
+    bottom: 0;
+  }
+
+  .ag__skills li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--paper);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    animation: ag-active 4.5s var(--ease-in-out) infinite;
+    animation-delay: calc(var(--i) * 1.5s);
+    transition:
+      opacity 0.6s var(--ease-out),
+      transform 0.8s var(--ease-out);
+    transition-delay: calc(var(--i) * 90ms + 250ms);
+  }
+
+  /* Stems from each skill up to the top rail and down to the bottom rail. */
+  .ag__skills li::before,
+  .ag__skills li::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 1px;
+    height: var(--stem);
+    background: var(--line-strong);
+  }
+
+  .ag__skills li::before {
+    bottom: 100%;
+  }
+
+  .ag__skills li::after {
+    top: 100%;
+  }
+
+  /* One skill at a time lights up, in pipeline order. */
+  @keyframes ag-active {
+    0%,
+    30% {
+      box-shadow: inset 0 0 0 1.5px var(--signal);
+    }
+    34%,
+    100% {
+      box-shadow: inset 0 0 0 1px var(--line-strong);
+    }
+  }
+
+  .ag__skill-name {
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  :global(.js) :global(.case:not(.is-in)) .ag__skills li {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  /* Target ------------------------------------------------------------------ */
+  .ag__target {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--signal);
+    color: var(--on-signal);
+    font-weight: 500;
+  }
+
+  .ag__target .label {
+    color: inherit;
+    opacity: 0.75;
+  }
+
+  .ag__cap {
+    margin-top: 14px;
+    text-align: right;
+  }
+
+  @media (max-width: 480px) {
+    .ag__skills li {
+      padding: 10px;
+    }
+
+    .ag__skills .label {
+      display: none;
+    }
+
+    .ag__skill-name {
+      font-size: 0.82rem;
+    }
+  }
+</style>
